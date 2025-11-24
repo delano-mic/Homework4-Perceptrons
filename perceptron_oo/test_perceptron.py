@@ -4,10 +4,10 @@ from record import Record
 class PreceptronTest(unittest.TestCase):
 
 	def setUp(self):
-    """
-    Runs before each test so that each test 
-    gets a fresh copy of the object to work with
-    """
+		"""
+		Runs before each test so that each test 
+		gets a fresh copy of the object to work with
+		"""
 		self.initial_weights = [-5, 1, 1]
 		self.model1 = Perceptron(self.initial_weights)
 		self.records = [
@@ -16,9 +16,9 @@ class PreceptronTest(unittest.TestCase):
 			Record((10, 7.5), 1),
 		]
 	
-	def test_predict1(self):
+	def test_predict_one(self):
 		for record in self.records:
-			reality = self.model1.predict1(record)
+			reality = self.model1.predict_one(record)
 			expected = record.actual_label
 			self.assertEqual(expected, reality)
 
@@ -112,7 +112,12 @@ class PreceptronTest(unittest.TestCase):
 			Record((5, 5), 1)
 		]
 		self.model1 = Perceptron(weights=[-5, 1, 1])
-		self.model1.train_model(records, 5)
+		
+		#I'm using a generator function for `train_model`, primarily for logging purposes. 
+		# As a result, the test was failing in it's prior form. Hopefully this minor 
+		# change doesn't violate the requirements.
+		for _ in self.model1.train_model(records, 5):
+			pass
 
 		expected_score = 1.0
 		real_score = self.model1.score(records)
